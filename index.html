@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SlateCast Studio is a browser-based whiteboard recorder for drawing, presenting slides, and recording short walkthroughs."
+    />
+    <title>SlateCast Studio</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <div>
+            <strong>SlateCast Studio</strong>
+            <span>Whiteboard recorder</span>
+          </div>
+        </div>
+        <span class="topbar-note">Runs locally in your browser</span>
+      </header>
+
+      <main class="workspace">
+        <aside class="slide-rail" aria-label="Slides">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Deck</span>
+              <h2>Slides</h2>
+            </div>
+            <button id="add-slide" class="icon-button" type="button" aria-label="Add slide">+</button>
+          </div>
+          <div id="slide-list" class="slide-list"></div>
+        </aside>
+
+        <section class="stage-column">
+          <div class="stage-header">
+            <div>
+              <span class="eyebrow">Workspace</span>
+              <h1 id="active-slide-name">Slide 1</h1>
+            </div>
+            <span class="save-state">Saved in this session</span>
+          </div>
+
+          <div class="stage-wrap">
+            <div id="canvas-shell" class="canvas-shell pattern-plain">
+              <canvas id="whiteboard" class="whiteboard-canvas" aria-label="Whiteboard canvas"></canvas>
+            </div>
+            <div id="camera-preview" class="camera-preview" hidden>
+              <video id="camera-video" autoplay muted playsinline aria-label="Camera preview"></video>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-panel">
+          <section class="tool-panel" aria-label="Drawing tools">
+            <div class="panel-heading compact">
+              <div>
+                <span class="eyebrow">Create</span>
+                <h2>Drawing tools</h2>
+              </div>
+            </div>
+
+            <div class="tool-section">
+              <span class="tool-label">Tool</span>
+              <div id="tool-grid" class="tool-grid">
+                <button class="tool-button is-active" type="button" data-tool="pen">Pen</button>
+                <button class="tool-button" type="button" data-tool="line">Line</button>
+                <button class="tool-button" type="button" data-tool="rectangle">Rectangle</button>
+                <button class="tool-button" type="button" data-tool="eraser">Eraser</button>
+              </div>
+            </div>
+
+            <div class="tool-section">
+              <label class="tool-label" for="stroke-color">Color</label>
+              <input id="stroke-color" class="color-input" type="color" value="#1d4ed8" />
+            </div>
+
+            <div class="tool-section">
+              <label id="stroke-width-label" class="tool-label" for="stroke-width">Stroke 5px</label>
+              <input id="stroke-width" type="range" min="2" max="24" value="5" />
+            </div>
+
+            <div class="tool-section">
+              <label class="tool-label" for="canvas-pattern">Background</label>
+              <select id="canvas-pattern">
+                <option value="plain">Plain</option>
+                <option value="grid">Grid</option>
+                <option value="dots">Dots</option>
+              </select>
+            </div>
+
+            <button id="clear-slide" class="secondary-button danger" type="button">Clear slide</button>
+          </section>
+
+          <section class="recorder-card" aria-label="Recording controls">
+            <div class="panel-heading compact">
+              <div>
+                <span class="eyebrow">Capture</span>
+                <h2>Recorder</h2>
+              </div>
+              <span id="recording-status" class="status-pill">Ready</span>
+            </div>
+
+            <label class="toggle-row">
+              <input id="include-microphone" type="checkbox" checked />
+              <span>Microphone</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="include-camera" type="checkbox" />
+              <span>Camera overlay</span>
+            </label>
+
+            <button id="toggle-camera" class="secondary-button" type="button" hidden>Enable camera</button>
+            <button id="record-button" class="primary-button" type="button">Start recording</button>
+            <a id="download-recording" class="download-link" download="slatecast-recording.webm" hidden>
+              Download latest recording
+            </a>
+            <p id="recording-error" class="inline-error" role="status"></p>
+          </section>
+
+          <section class="teleprompter-card">
+            <div class="panel-heading compact">
+              <div>
+                <span class="eyebrow">Notes</span>
+                <h2>Teleprompter</h2>
+              </div>
+              <button id="prompt-toggle" class="icon-button wide" type="button">Play</button>
+            </div>
+
+            <textarea id="prompt-script" aria-label="Teleprompter script">Add speaking notes here. Start the prompt when you are ready to present.</textarea>
+            <div id="prompt-preview" class="prompt-preview" aria-live="polite">
+              <p id="prompt-copy"></p>
+            </div>
+            <label class="speed-control" for="prompt-speed">
+              <span>Scroll speed</span>
+              <input id="prompt-speed" type="range" min="10" max="70" value="34" />
+            </label>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
