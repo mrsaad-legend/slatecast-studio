@@ -1,0 +1,190 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #eef1f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 1180px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { outline-color: #2563eb; }
+button { cursor: pointer; }
+button:disabled, input:disabled { cursor: not-allowed; opacity: .6; }
+
+.app-shell { min-height: 100vh; background: #eef1f6; }
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid #d9dee8;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+}
+.brand-block { display: flex; align-items: center; gap: 12px; }
+.brand-block div { display: grid; gap: 2px; }
+.brand-block strong { font-size: 15px; letter-spacing: -0.01em; }
+.brand-block span:not(.brand-mark) { font-size: 12px; color: #7b8497; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, #1e3a8a, #2563eb);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+  font-weight: 800;
+}
+.topbar-note { color: #667085; font-size: 13px; }
+
+.workspace {
+  height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: 228px minmax(700px, 1fr) 312px;
+  gap: 18px;
+  padding: 18px;
+}
+.slide-rail, .right-panel { min-height: 0; overflow: auto; }
+.slide-rail, .tool-panel, .recorder-card, .teleprompter-card {
+  background: #fff;
+  border: 1px solid #dde2eb;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(28, 39, 62, 0.05);
+}
+.slide-rail { padding: 16px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.panel-heading.compact { margin-bottom: 14px; }
+.panel-heading h2, .stage-header h1 { margin: 2px 0 0; font-size: 16px; letter-spacing: -0.02em; }
+.stage-header h1 { font-size: 18px; }
+.eyebrow { color: #8791a5; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.icon-button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d9dfeb;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+}
+.icon-button:hover { border-color: #b9c4d4; background: #f1f5f9; }
+.icon-button.wide { width: auto; padding: 0 10px; font-size: 12px; }
+
+.slide-list { display: grid; gap: 10px; }
+.slide-card {
+  width: 100%;
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 8px;
+  background: transparent;
+  transition: 120ms ease;
+}
+.slide-card:hover { background: #f8fafc; border-color: #e4e9f1; }
+.slide-card.is-active { background: #eff6ff; border-color: #93c5fd; }
+.slide-select {
+  width: 100%;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.slide-preview {
+  aspect-ratio: 16 / 9;
+  border: 1px solid #dce2ea;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  color: #94a3b8;
+  background-color: #fff;
+}
+.slide-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.slide-preview > span { position: relative; z-index: 1; font-size: 12px; font-weight: 700; }
+.slide-name { display: block; margin-top: 8px; padding-right: 48px; font-size: 12px; }
+.remove-slide { position: absolute; right: 8px; bottom: 8px; border: 0; padding: 2px 0; background: transparent; color: #98a2b3; font-size: 10px; }
+.remove-slide:hover { color: #b42318; }
+
+.stage-column { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.stage-header { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; }
+.save-state { font-size: 11px; color: #667085; background: #fff; border: 1px solid #dde2eb; border-radius: 999px; padding: 6px 10px; }
+.stage-wrap { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
+.canvas-shell {
+  width: min(100%, calc((100vh - 140px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #fff;
+  border: 1px solid #d7dde7;
+  box-shadow: 0 24px 60px rgba(24, 34, 56, 0.12);
+}
+.whiteboard-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.pattern-grid {
+  background-image: linear-gradient(#e8edf4 1px, transparent 1px), linear-gradient(90deg, #e8edf4 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.pattern-dots {
+  background-image: radial-gradient(circle, #cbd5e1 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+.camera-preview {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  width: 220px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, .22);
+  background: #0f172a;
+}
+.camera-preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+.right-panel { display: grid; align-content: start; gap: 14px; padding-right: 2px; }
+.tool-panel, .recorder-card, .teleprompter-card { padding: 16px; }
+.tool-section { display: grid; gap: 8px; margin-bottom: 16px; }
+.tool-label { color: #475467; font-size: 11px; font-weight: 700; }
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tool-button, .secondary-button, .primary-button {
+  border-radius: 10px;
+  min-height: 38px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.tool-button { border: 1px solid #d9dfeb; background: #f8fafc; color: #475467; }
+.tool-button.is-active { border-color: #60a5fa; background: #eff6ff; color: #1d4ed8; }
+.color-input { width: 100%; height: 38px; border: 1px solid #d9dfeb; border-radius: 10px; background: #fff; padding: 4px; }
+select { width: 100%; min-height: 38px; border: 1px solid #d9dfeb; border-radius: 10px; background: #fff; padding: 0 10px; color: #344054; }
+input[type='range'] { width: 100%; accent-color: #2563eb; }
+.secondary-button { border: 1px solid #d9dfeb; background: #fff; color: #344054; padding: 0 12px; }
+.secondary-button:hover { background: #f8fafc; }
+.secondary-button.danger { width: 100%; color: #b42318; }
+.primary-button { width: 100%; border: 0; color: #fff; background: #2563eb; padding: 0 14px; box-shadow: 0 8px 18px rgba(37, 99, 235, .18); }
+.primary-button:hover { background: #1d4ed8; }
+.primary-button.stop { background: #b42318; box-shadow: none; }
+.toggle-row { display: flex; align-items: center; gap: 9px; min-height: 34px; color: #344054; font-size: 12px; }
+.toggle-row input { accent-color: #2563eb; }
+.status-pill { border-radius: 999px; padding: 5px 9px; background: #f2f4f7; color: #667085; font-size: 10px; font-weight: 800; }
+.status-pill.live { background: #fef3f2; color: #b42318; }
+.recorder-card { display: grid; gap: 8px; }
+.download-link { display: block; text-align: center; margin-top: 2px; color: #1d4ed8; font-size: 11px; font-weight: 700; text-decoration: none; }
+.inline-error { min-height: 0; margin: 4px 0 0; color: #b42318; font-size: 11px; line-height: 1.45; }
+.teleprompter-card textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid #d9dfeb; border-radius: 10px; padding: 10px; color: #344054; line-height: 1.45; }
+.prompt-preview { height: 112px; overflow: auto; margin: 10px 0; border-radius: 10px; background: #0f172a; color: #f8fafc; padding: 12px; scroll-behavior: smooth; }
+.prompt-preview p { margin: 0; font-size: 14px; line-height: 1.75; white-space: pre-wrap; }
+.speed-control { display: grid; gap: 6px; color: #475467; font-size: 11px; font-weight: 700; }
+
+@media (max-height: 760px) {
+  .workspace { grid-template-columns: 210px minmax(650px, 1fr) 292px; gap: 12px; padding: 12px; }
+  .topbar { height: 64px; }
+  .workspace { height: calc(100vh - 64px); }
+  .tool-panel, .recorder-card, .teleprompter-card, .slide-rail { padding: 13px; }
+}
