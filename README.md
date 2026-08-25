@@ -70,11 +70,7 @@ Chromium-based desktop browsers currently provide the most predictable experienc
 
 ## Screenshot
 
-Add a current application screenshot before using the repository in a portfolio:
-
-```md
 ![SlateCast Studio](docs/slatecast-studio.png)
-```
 
 ## Current limitations
 
