@@ -1,0 +1,30 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# local environment
+.env
+.env.*
+!.env.example
+
+# logs and caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.cache/
+.tmp/
+tmp/
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python tooling occasionally used for local scripts
+__pycache__/
+*.py[cod]
+.venv/
